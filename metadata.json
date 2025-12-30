@@ -1,0 +1,7 @@
+{
+  "name": "CHEIAS DE CHARME",
+  "description": "Uma boutique digital elegante onde você pode gerenciar seu catálogo de roupas e realizar provadores virtuais inteligentes usando IA.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
