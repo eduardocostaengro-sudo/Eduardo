@@ -67,8 +67,8 @@ const Login: React.FC<LoginProps> = ({ users, adminWhatsApp, onLogin, onRegister
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-stone-100 px-4">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8 border border-stone-200">
+    <div className="min-h-screen flex items-center justify-center bg-pink-50 px-4">
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8 border border-pink-100">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-pink-700 tracking-tighter mb-2">CHEIAS DE CHARME</h1>
           <p className="text-stone-500">{isRegistering ? 'Crie sua conta para entrar na boutique' : 'Bem-vinda de volta à sua boutique favorita'}</p>
@@ -81,7 +81,7 @@ const Login: React.FC<LoginProps> = ({ users, adminWhatsApp, onLogin, onRegister
               type="text" 
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-3 bg-pink-50/30 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition"
               required
             />
           </div>
@@ -91,7 +91,7 @@ const Login: React.FC<LoginProps> = ({ users, adminWhatsApp, onLogin, onRegister
               type="password" 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-3 bg-pink-50/30 border border-pink-100 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition"
               required
             />
           </div>

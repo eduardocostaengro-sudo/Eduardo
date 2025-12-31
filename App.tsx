@@ -34,6 +34,7 @@ const App: React.FC = () => {
         { id: '2', name: 'Calça' },
         { id: '3', name: 'Vestido' },
         { id: '4', name: 'Calçado' },
+        { id: '5', name: 'Acessório' },
       ],
       items: [],
       adminWhatsApp: '',
@@ -49,10 +50,18 @@ const App: React.FC = () => {
 
   const handleLogin = (user: User) => {
     setAppState(prev => ({ ...prev, currentUser: user }));
+    setActiveTab('catalog'); // Garante que abra no catálogo após o login
   };
 
   const handleLogout = () => {
     setAppState(prev => ({ ...prev, currentUser: null }));
+  };
+
+  const deleteUser = (userId: string) => {
+    setAppState(prev => ({
+      ...prev,
+      users: prev.users.filter(u => u.id !== userId)
+    }));
   };
 
   const toggleCartItem = (itemId: string) => {
@@ -84,7 +93,7 @@ const App: React.FC = () => {
       })
     }));
     setUserCart([]);
-    alert("Pedido enviado! Os itens agora constam como ESGOTADO.");
+    alert("Pedido finalizado com sucesso!");
   };
 
   if (!appState.currentUser) {
@@ -101,8 +110,8 @@ const App: React.FC = () => {
   const isAdmin = appState.currentUser.role === 'admin';
 
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col">
-      <header className="bg-white border-b border-stone-200 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+    <div className="min-h-screen bg-pink-50 flex flex-col">
+      <header className="bg-white/80 backdrop-blur-md border-b border-pink-100 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
         <h1 className="text-2xl font-bold text-pink-700 tracking-tighter">CHEIAS DE CHARME</h1>
         <div className="flex items-center gap-4">
           <button 
@@ -119,36 +128,36 @@ const App: React.FC = () => {
           <span className="text-sm text-stone-500 hidden sm:inline">Olá, <span className="font-semibold text-stone-800">{appState.currentUser.name}</span></span>
           <button 
             onClick={handleLogout}
-            className="text-xs font-semibold px-3 py-1 border border-stone-300 rounded hover:bg-stone-100 transition"
+            className="text-xs font-semibold px-3 py-1 border border-pink-200 rounded-full hover:bg-pink-50 transition"
           >
             Sair
           </button>
         </div>
       </header>
 
-      <nav className="bg-white border-b border-stone-200 flex justify-center overflow-x-auto">
+      <nav className="bg-white/60 backdrop-blur-sm border-b border-pink-100 flex justify-center overflow-x-auto">
         <button 
           onClick={() => setActiveTab('catalog')}
-          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'catalog' ? 'text-pink-600 border-b-2 border-pink-600' : 'text-stone-500 hover:text-stone-700'}`}
+          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'catalog' ? 'text-pink-600 border-b-2 border-pink-600 bg-pink-50/50' : 'text-stone-500 hover:text-stone-700'}`}
         >
           Catálogo
         </button>
         <button 
           onClick={() => setActiveTab('tryon')}
-          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'tryon' ? 'text-pink-600 border-b-2 border-pink-600' : 'text-stone-500 hover:text-stone-700'}`}
+          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'tryon' ? 'text-pink-600 border-b-2 border-pink-600 bg-pink-50/50' : 'text-stone-500 hover:text-stone-700'}`}
         >
           Provador IA
         </button>
         <button 
           onClick={() => setActiveTab('cart')}
-          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'cart' ? 'text-pink-600 border-b-2 border-pink-600' : 'text-stone-500 hover:text-stone-700'}`}
+          className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'cart' ? 'text-pink-600 border-b-2 border-pink-600 bg-pink-50/50' : 'text-stone-500 hover:text-stone-700'}`}
         >
           Carrinho
         </button>
         {isAdmin && (
           <button 
             onClick={() => setActiveTab('admin')}
-            className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'admin' ? 'text-pink-600 border-b-2 border-pink-600' : 'text-stone-500 hover:text-stone-700'}`}
+            className={`px-6 py-3 text-sm font-medium whitespace-nowrap transition ${activeTab === 'admin' ? 'text-pink-600 border-b-2 border-pink-600 bg-pink-50/50' : 'text-stone-500 hover:text-stone-700'}`}
           >
             Admin
           </button>
@@ -188,6 +197,7 @@ const App: React.FC = () => {
             whatsapp={appState.adminWhatsApp}
             onUpdateUsers={(newUsers) => setAppState(prev => ({ ...prev, users: newUsers }))}
             onUpdateWhatsApp={(num) => setAppState(prev => ({ ...prev, adminWhatsApp: num }))}
+            onDeleteUser={deleteUser}
           />
         )}
       </main>

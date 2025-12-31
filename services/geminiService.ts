@@ -27,11 +27,27 @@ export const virtualTryOn = async (
     });
 
     const textPart = {
-      text: `Dress the person in the first photo with the following items provided in the subsequent photos. 
-      Items: ${clothesItems.map(i => i.categoryName).join(', ')}.
-      The final image should look like a professional studio photo with the following background setting: ${backgroundPrompt}. 
-      Ensure the person's face and body from the first photo are preserved and integrated realistically into the clothes. 
-      Return only the edited image.`
+      text: `Task: High-Fidelity Virtual Fashion Try-On.
+      
+      Inputs:
+      1. Reference Photo: The first image is the person. Keep their identity (face, body shape, skin, hair) 100% intact.
+      2. Product Photos: The following images are products categorized as: ${clothesItems.map(i => i.categoryName).join(', ')}.
+      
+      Placement Rules (CRITICAL):
+      - If category is "Cinto" or "Cinturão": Place EXACTLY around the waist of the person, following the body's contour and overlapping clothing correctly.
+      - If category is "Óculos": Place EXACTLY on the person's face, aligned with the bridge of the nose and eyes. Use realistic transparency for lenses.
+      - If category is "Bolsa": Place in the person's hands or hanging naturally from the shoulder.
+      - If category is "Pulseira", "Relógio" or "Bracelete": Place around the wrists.
+      - If category is "Calçado", "Sapato", "Tênis" or "Sandália": Place on the person's feet, matching the perspective and angle.
+      - If category is "Brincos": Place on the earlobes.
+      - If category is "Colar": Place around the neck.
+      - If category is "Blusa", "Camisa", "Vestido", "Calça" or "Saia": Fit the fabric to the person's body shape with realistic folds and shadows.
+      
+      Scene Instruction:
+      - Background: Render the person in a ${backgroundPrompt} setting.
+      - Quality: Professional fashion editorial, 4k, realistic textures, seamless blend, soft shadows.
+      
+      Return ONLY the final processed image.`
     };
 
     const response = await ai.models.generateContent({
